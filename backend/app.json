@@ -1,0 +1,77 @@
+{
+  "name": "panas-stable-token-backend",
+  "description": "PANAS Stable Token Platform - Backend API",
+  "repository": "https://github.com/panas-token/panas-stable-token-platform",
+  "logo": "https://panas.app/logo.png",
+  "keywords": [
+    "stable-token",
+    "solana",
+    "algorand",
+    "blockchain",
+    "api",
+    "nodejs",
+    "express"
+  ],
+  "stack": "heroku-22",
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    },
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "env": {
+    "NODE_ENV": {
+      "description": "Node.js environment",
+      "value": "production"
+    },
+    "PORT": {
+      "description": "Port to run the application on",
+      "value": "3001"
+    },
+    "JWT_SECRET": {
+      "description": "JWT secret for token signing",
+      "generator": "secret"
+    },
+    "CORS_ORIGIN": {
+      "description": "CORS origin for frontend",
+      "value": "https://panas-stable-token-platform.vercel.app"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql:mini",
+      "as": "DATABASE"
+    },
+    {
+      "plan": "heroku-redis:mini",
+      "as": "REDIS"
+    },
+    {
+      "plan": "papertrail:choklad",
+      "as": "PAPERTRAIL"
+    }
+  ],
+  "scripts": {
+    "postdeploy": "npm run migrate"
+  },
+  "environments": {
+    "test": {
+      "addons": [
+        "heroku-postgresql:mini",
+        "heroku-redis:mini"
+      ],
+      "scripts": {
+        "test": "npm test"
+      }
+    }
+  }
+}
